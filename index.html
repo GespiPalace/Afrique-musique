@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Afrique Musique — Boutique (paiement direct artistes)</title>
+  <meta name="description" content="Boutique de musique malienne. Paiement direct aux artistes via mobile money. La plateforme facture seulement la mise en ligne/promotion." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0B0B0D;--panel:#121217;--soft:#1A1A22;--muted:#9aa0a6;--text:#F5F7FA;--accent:#F24E1E;--accent-2:#F2B705;--ok:#21C37A;--radius:18px;--shadow:0 10px 30px rgba(0,0,0,.35)}
+    *{box-sizing:border-box}html,body{height:100%}
+    body{margin:0;background:radial-gradient(1200px 800px at 80% -10%, rgba(242,78,30,.22), transparent 60%),radial-gradient(900px 600px at -10% 20%, rgba(242,183,5,.16), transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.5}
+    .container{max-width:1200px;margin:0 auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+    .logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 18px rgba(242,78,30,.35), inset 0 0 12px rgba(255,255,255,.12)}
+    .brand h1{margin:0;font-size:18px;font-weight:800}
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;text-decoration:none;background:var(--soft);border:1px solid #22232b;color:var(--text)}
+    .btn.ghost{background:transparent;border:1px solid #242633}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#ff7a45);border-color:transparent}
+    .btn:hover{filter:brightness(1.05)}
+    .hero{margin-top:16px;padding:28px;border-radius:var(--radius);border:1px solid #1f2130;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0));box-shadow:var(--shadow)}
+    .hero h2{margin:0 0 10px;font-size:32px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .section{margin-top:28px}
+    .section h3{margin:0 0 14px;font-size:22px}
+    .player{background:var(--panel);border:1px solid #1f2130;border-radius:16px;padding:16px;display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+    .thumb{width:64px;height:64px;border-radius:12px;overflow:hidden;background:#0e0f15}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .track h4{margin:0 0 4px}.track p{margin:0;color:var(--muted);font-size:14px}
+    .controls{display:flex;align-items:center;gap:10px}
+    .play{width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--accent),#ff7a45);display:grid;place-items:center;box-shadow:0 8px 18px rgba(242,78,30,.35)}
+    .bar{width:220px;height:6px;border-radius:999px;background:#242633;overflow:hidden}
+    .bar span{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    audio{display:none}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+    .card{background:var(--panel);border:1px solid #1f2130;border-radius:16px;overflow:hidden;transition:transform .2s ease, border-color .2s ease;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+    .card:hover{transform:translateY(-3px);border-color:#2b2d3f}
+    .cover{aspect-ratio:1/1;background:#0e0f15;display:grid;place-items:center;position:relative}
+    .cover img{width:100%;height:100%;object-fit:cover;display:block}
+    .pill{position:absolute;bottom:10px;right:10px;font-size:12px;background:rgba(0,0,0,.55);border:1px solid #2c2f45;color:#d9deff;padding:4px 8px;border-radius:999px}
+    .meta{padding:12px}
+    .title{font-weight:700;margin:0 0 4px}
+    .artist{color:var(--muted);font-size:14px;margin:0 0 8px}
+    .price{font-weight:800}
+    .buy{display:flex;gap:8px;margin-top:10px}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;background:#11121a;border:1px solid #24263a;text-decoration:none;color:var(--text);font-size:14px}
+    .chip.primary{background:linear-gradient(135deg,var(--accent),#ff7a45);border-color:transparent}
+    .paybox{background:#11121a;border:1px solid #24263a;border-radius:16px;padding:16px}
+    .paylist{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+    .payitem{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #24263a;border-radius:12px;background:#0f1016}
+    .paylogo{width:28px;height:28px;border-radius:6px;background:#0f1016;display:grid;place-items:center}
+    .hint{color:var(--muted);font-size:13px}
+    .steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .step{background:#0f1016;border:1px solid #23253a;border-radius:12px;padding:14px}
+    footer{margin:28px 0 12px;color:#838aa2;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media (max-width:640px){.player{grid-template-columns:48px 1fr}.controls{grid-column:1/-1;justify-content:space-between}.bar{flex:1}.hero h2{font-size:24px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#" aria-label="Accueil Afrique Musique">
+        <div class="logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true" role="img">
+            <path d="M22 16v32l28-16-28-16z" fill="#fff" opacity=".95" />
+            <g transform="translate(7,6)"><path d="M30 12v14.5a4.5 4.5 0 1 1-2-3.7V12l10-3v11.5a4.5 4.5 0 1 1-2-3.7V8.8L30 12z" fill="#F2B705"/></g>
+          </svg>
+        </div>
+        <h1>Afrique Musique</h1>
+      </a>
+      <nav>
+        <a class="btn ghost" href="#boutique">Boutique</a>
+        <a class="btn ghost" href="#artistes">Pour les artistes</a>
+        <a class="btn primary" href="#upload">Publier un album</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h2 id="hero-title">Achetez la musique — l’argent va <u>directement</u> aux artistes</h2>
+      <p>Pas d’abonnement. Chaque album/titre est vendu à l’unité. Paiement direct (Orange Money, Moov Money, Wave, carte, virement). La plateforme facture seulement la <strong>mise en ligne</strong> et les options de <strong>promotion</strong>.</p>
+      <div class="actions">
+        <a class="btn primary" href="#boutique">🛍️ Voir la boutique</a>
+        <a class="btn" href="#comment">ℹ️ Comment ça marche</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="player-title">
+      <h3 id="player-title">Extrait en écoute</h3>
+      <div class="player" role="region" aria-label="Lecteur audio">
+        <div class="thumb"><img src="covers/oumou.svg" alt="Jaquette du titre" /></div>
+        <div class="track">
+          <h4>Sabali (Extrait)</h4>
+          <p>Oumou Sangaré • Bamako</p>
+          <div class="bar" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="controls">
+          <button class="play" aria-label="Lecture/Pause" onclick="document.getElementById('audio1').paused?document.getElementById('audio1').play():document.getElementById('audio1').pause()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="white"/></svg>
+          </button>
+          <span style="color:var(--muted);font-size:14px">00:45</span>
+        </div>
+        <audio id="audio1" src="audio/oumou-extrait.mp3" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <section id="boutique" class="section" aria-labelledby="shop-title">
+      <h3 id="shop-title">Boutique</h3>
+      <div class="grid">
+        <article class="card">
+          <div class="cover">
+            <img src="covers/tinariwen.svg" alt="Tinariwen — Desert Blues" />
+            <span class="pill">Album • Blues touareg</span>
+          </div>
+          <div class="meta">
+            <p class="title">Desert Blues</p>
+            <p class="artist">Tinariwen</p>
+            <div><span class="price">2 000 CFA</span> • MP3/FLAC</div>
+            <div class="buy">
+              <a class="chip primary" href="album.html?id=tinariwen&pay=om">OM</a>
+              <a class="chip" href="album.html?id=tinariwen&pay=wave">Wave</a>
+              <a class="chip" href="album.html?id=tinariwen&pay=moov">Moov</a>
+              <a class="chip" href="album.html?id=tinariwen&pay=card">💳</a>
+            </div>
+            <p class="hint" style="margin-top:8px">Paiement envoyé à l’artiste. Lien de téléchargement après confirmation.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cover">
+            <img src="covers/fatoumata.svg" alt="Fatoumata Diawara — Ntera" />
+            <span class="pill">Album • Pop</span>
+          </div>
+          <div class="meta">
+            <p class="title">Ntera</p>
+            <p class="artist">Fatoumata Diawara</p>
+            <div><span class="price">1 500 CFA</span> • MP3</div>
+            <div class="buy">
+              <a class="chip primary" href="album.html?id=fatoumata&pay=om">OM</a>
+              <a class="chip" href="album.html?id=fatoumata&pay=wave">Wave</a>
+              <a class="chip" href="album.html?id=fatoumata&pay=moov">Moov</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cover">
+            <img src="covers/salif.svg" alt="Salif Keïta — Yamore (single)" />
+            <span class="pill">Single</span>
+          </div>
+          <div class="meta">
+            <p class="title">Yamore</p>
+            <p class="artist">Salif Keïta</p>
+            <div><span class="price">500 CFA</span> • MP3</div>
+            <div class="buy">
+              <a class="chip primary" href="album.html?id=salif&pay=om">OM</a>
+              <a class="chip" href="album.html?id=salif&pay=wave">Wave</a>
+              <a class="chip" href="album.html?id=salif&pay=moov">Moov</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="paiements" class="section" aria-labelledby="pay-title">
+      <h3 id="pay-title">Paiement direct à l’artiste</h3>
+      <div class="paybox">
+        <p>Chaque fiche album possède les coordonnées de paiement de <strong>l’artiste</strong> (numéro marchand/QR). Vous payez directement, puis vous recevez le lien sécurisé de téléchargement par SMS/email.</p>
+        <div class="paylist" style="margin-top:10px">
+          <div class="payitem"><div class="paylogo">OM</div><div><strong>Orange Money</strong><div class="hint">Composer <code>*#144#</code> → Paiements → Marchand → Saisir ID artiste</div></div></div>
+          <div class="payitem"><div class="paylogo">MV</div><div><strong>Moov Money</strong><div class="hint">Composer <code>*555#</code> → Paiements → Marchand</div></div></div>
+          <div class="payitem"><div class="paylogo">W</div><div><strong>Wave</strong><div class="hint">Scanner le QR de l’artiste</div></div></div>
+          <div class="payitem"><div class="paylogo">💳</div><div><strong>Carte bancaire</strong><div class="hint">Si l’artiste a relié un compte PSP</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="artistes" class="section" aria-labelledby="artist-title">
+      <h3 id="artist-title">Tarifs de mise en ligne (plateforme)</h3>
+      <div class="steps">
+        <div class="step"><strong>Single</strong><p class="hint">5 000 CFA — 1 titre, page dédiée, paiement direct vers l’artiste.</p></div>
+        <div class="step"><strong>Album</strong><p class="hint">15 000 CFA — jusqu’à 12 titres, boutons OM/Wave/Moov, lien sécurisé.</p></div>
+        <div class="step"><strong>Promo</strong><p class="hint">à partir de 10 000 CFA — mise en avant accueil + réseaux.</p></div>
+      </div>
+      <p class="hint" style="margin-top:8px">Aucune commission sur les ventes. Uniquement la mise en ligne/promo.</p>
+    </section>
+
+    <section id="comment" class="section" aria-labelledby="how-title">
+      <h3 id="how-title">Comment ça marche</h3>
+      <div class="steps">
+        <div class="step"><strong>1) L’artiste publie</strong><p class="hint">Règle la mise en ligne et envoie ses fichiers + infos.</p></div>
+        <div class="step"><strong>2) Mise en boutique</strong><p class="hint">La page album affiche le prix et les moyens de paiement de l’artiste.</p></div>
+        <div class="step"><strong>3) Achat par fans</strong><p class="hint">Le fan paie directement l’artiste (OM/Moov/Wave…).</p></div>
+        <div class="step"><strong>4) Lien de téléchargement</strong><p class="hint">Après confirmation, lien unique par email/SMS.</p></div>
+      </div>
+    </section>
+
+    <section id="upload" class="section" aria-labelledby="upload-title">
+      <h3 id="upload-title">Publier un album / single</h3>
+      <div class="paybox">
+        <p>Envoyez vos fichiers (WAV/MP3 + jaquette 1000×1000), métadonnées (titre, artistes, prix) et vos coordonnées de paiement (OM/Moov/Wave). La mise en ligne est activée dès réception du règlement plateforme.</p>
+        <a class="btn" href="album.html?id=new" aria-label="Ouvrir le formulaire d’envoi">Démarrer la publication</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> Afrique Musique</span>
+      <span>🇲🇱 Modèle sans abonnement • Paiement direct artistes</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const audio = document.getElementById('audio1');
+    const btn = document.querySelector('.play');
+    if(btn && audio){
+      const toPause = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="white"/></svg>';
+      const toPlay  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="white"/></svg>';
+      function syncIcon(){ btn.innerHTML = audio.paused ? toPlay : toPause; }
+      btn.addEventListener('click', syncIcon); audio.addEventListener('play', syncIcon); audio.addEventListener('pause', syncIcon);
+    }
+  </script>
+</body>
+</html>
